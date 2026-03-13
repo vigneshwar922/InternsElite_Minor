@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zen Tasks - Todo List</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-blur-circle circle-1"></div>
+    <div class="bg-blur-circle circle-2"></div>
+    
+    <main class="app-container">
+        <header>
+            <h1>Zen Tasks</h1>
+            <div class="date-navigation">
+                <button type="button" id="prev-day" class="date-nav-btn" aria-label="Previous day"><i class="fas fa-chevron-left"></i></button>
+                <div class="date-picker-container">
+                    <p id="date-display">Today</p>
+                    <input type="date" id="date-picker" class="date-picker-input">
+                </div>
+                <button type="button" id="next-day" class="date-nav-btn" aria-label="Next day"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </header>
+        
+        <form id="todo-form">
+            <div class="input-group">
+                <input type="text" id="todo-input" placeholder="What needs to be done?" autocomplete="off" required>
+                <button type="submit" id="add-btn" aria-label="Add task">
+                    <i class="fas fa-plus"></i>
+                </button>
+            </div>
+            <div class="task-meta-inputs">
+                <select id="todo-priority" aria-label="Task priority">
+                    <option value="low">Low Priority</option>
+                    <option value="medium">Medium Priority</option>
+                    <option value="high">High Priority</option>
+                </select>
+                <input type="text" id="todo-tag" placeholder="Tag (e.g. Work, Home)" autocomplete="off" maxlength="15">
+            </div>
+        </form>
+
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="active">Active</button>
+            <button class="filter-btn" data-filter="completed">Completed</button>
+        </div>
+
+        <div class="list-container">
+            <ul id="todo-list">
+                <!-- Tasks will be injected here -->
+            </ul>
+            
+            <div id="empty-state" class="empty-state hidden">
+                <div class="empty-icon"><i class="fas fa-check-double"></i></div>
+                <p>You're all caught up!</p>
+                <span>Enjoy your day.</span>
+            </div>
+        </div>
+        
+        <footer>
+            <span id="tasks-count">0 items left</span>
+            <button id="clear-completed" class="hidden">Clear Completed</button>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
